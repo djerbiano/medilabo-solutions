@@ -8,7 +8,7 @@ Application en microservices d'aide à la détection du risque de diabète de ty
 |----------------------|---------------------------------------|-----------------|------|----------|
 | `patient-service`    | Gestion des informations personnelles | MySQL           | 8081 | En cours |
 | `notes-service`      | Notes des médecins sur les patients   | MongoDB         | 8082 | En cours |
-| `assessment-service` | Évaluation du risque de diabète       | Aucune          | 8083 | À venir  |
+| `assessment-service` | Évaluation du risque de diabète       | Aucune          | 8083 | En cours |
 | `gateway`            | Point d'entrée unique et sécurité     | Aucune          | 8080 | En cours |
 | `front`              | Interface utilisateur                 | Aucune          | 8084 | En cours |
 
@@ -168,6 +168,27 @@ Même format `ProblemDetail` que le `patient-service`.
 | 404  | Patient introuvable dans le `patient-service`, URL inexistante                                        |
 | 405  | Méthode HTTP non autorisée (par exemple `DELETE`)                                                     |
 | 503  | `patient-service` arrêté ou trop lent (plus de 2 s pour se connecter ou 5 s pour répondre) |
+
+## Lancer l'assessment-service en local
+
+Le service calcule le niveau de risque de diabète d'un patient à partir de son âge, de son genre et des termes
+déclencheurs trouvés dans les notes du médecin. Il n'a pas de base de données : il interroge le `patient-service` et
+le `notes-service`.
+
+### Prérequis
+
+- Java 21
+
+### Démarrer
+
+```bash
+cd assessment-service
+./mvnw spring-boot:run
+```
+
+Le service écoute sur le port **8083**. Depuis IntelliJ, régler le *Working directory* sur `$MODULE_WORKING_DIR$`.
+
+Pas de fichier `.env` : ce service n'a ni base de données ni secret.
 
 ## Lancer le gateway en local
 
