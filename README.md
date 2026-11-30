@@ -178,6 +178,7 @@ le `notes-service`.
 ### Prérequis
 
 - Java 21
+- `patient-service` et `notes-service` démarrés (voir ci-dessus)
 
 ### Démarrer
 
@@ -188,7 +189,24 @@ cd assessment-service
 
 Le service écoute sur le port **8083**. Depuis IntelliJ, régler le *Working directory* sur `$MODULE_WORKING_DIR$`.
 
-Pas de fichier `.env` : ce service n'a ni base de données ni secret.
+Pas de fichier `.env` : ce service n'a ni base de données ni secret. Les adresses des deux services ont une valeur par
+défaut, modifiable par variable d'environnement :
+
+| Variable              | Rôle                         | Valeur par défaut       |
+|-----------------------|------------------------------|-------------------------|
+| `PATIENT_SERVICE_URL` | Adresse du `patient-service` | `http://localhost:8081` |
+| `NOTES_SERVICE_URL`   | Adresse du `notes-service`   | `http://localhost:8082` |
+
+### Temps d'attente
+
+| Service appelé    | Connexion | Réponse | Pourquoi                                                                   |
+|-------------------|-----------|---------|----------------------------------------------------------------------------|
+| `patient-service` | 2 s       | 5 s     | Même réglage que le `notes-service`                                        |
+| `notes-service`   | 2 s       | 8 s     | Le `notes-service` vérifie lui-même le patient (jusqu'à 7 s) avant de répondre |
+
+Le `patient-service` est donc appelé deux fois pour une même évaluation : une fois par l'`assessment-service`, une fois
+par le `notes-service`. C'est voulu : chaque service vérifie lui-même que le patient existe et ne dépend pas de ce que
+fait celui qui l'appelle.
 
 ## Lancer le gateway en local
 
