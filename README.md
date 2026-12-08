@@ -208,6 +208,51 @@ Le `patient-service` est donc appelé deux fois pour une même évaluation : une
 par le `notes-service`. C'est voulu : chaque service vérifie lui-même que le patient existe et ne dépend pas de ce que
 fait celui qui l'appelle.
 
+### API
+
+| Verbe | URL                        | Rôle                                   | Réponse  |
+|-------|----------------------------|----------------------------------------|----------|
+| `GET` | `/api/assessments/{patId}` | Niveau de risque de diabète du patient | 200, 400 |
+
+Exemple de réponse :
+
+```json
+{
+  "patId": 4,
+  "riskLevel": "EarlyOnset"
+}
+```
+
+`riskLevel` vaut `None`, `Borderline`, `InDanger` ou `EarlyOnset`, comme dans les réponses attendues du sujet. Les
+niveaux vont du moins grave au plus grave : `EarlyOnset` (apparition précoce) est le plus grave, le diabète apparaît
+déjà.
+
+### Calcul du risque
+
+Termes déclencheurs cherchés dans toutes les notes du patient : Hémoglobine A1C, Microalbumine, Taille, Poids,
+Fumeur/Fumeuse, Anormal, Cholestérol, Vertige, Rechute, Réaction, Anticorps.
+
+- Les majuscules et minuscules sont ignorées.
+- Chaque terme compte une seule fois, même s'il apparaît dans plusieurs notes.
+- Fumeur et Fumeuse forment un seul terme.
+- « Vertige » trouve aussi « Vertiges », « Anormal » trouve aussi « anormale(s) ».
+
+| Patient                  | None   | Borderline | InDanger | EarlyOnset |
+|--------------------------|--------|------------|----------|------------|
+| Homme de moins de 30 ans | 0 à 2  | -          | 3 ou 4   | 5 et plus  |
+| Femme de moins de 30 ans | 0 à 3  | -          | 4 à 6    | 7 et plus  |
+| 30 ans et plus           | 0 ou 1 | 2 à 5      | 6 ou 7   | 8 et plus  |
+
+Choix faits là où le sujet n'est pas précis :
+
+- `None` est le niveau par défaut : le patient 1 du sujet a une note avec « Poids » et doit pourtant être `None`.
+- Un patient de 30 ans pile est dans le groupe « 30 ans et plus » (âge en années révolues).
+- Les seuils se lisent « à partir de » : un patient ne devient jamais moins à risque en ayant plus de termes.
+- `Borderline` est réservé aux 30 ans et plus, car le sujet précise « et le patient est âgé de plus de 30 ans ».
+
+Les 4 patients de test donnent les résultats attendus par le sujet : 1 `None`, 2 `Borderline`, 3 `InDanger`,
+4 `EarlyOnset`.
+
 ## Lancer le gateway en local
 
 Le gateway est le point d'entrée unique de l'application (port **8080**) : il vérifie l'authentification puis transmet
