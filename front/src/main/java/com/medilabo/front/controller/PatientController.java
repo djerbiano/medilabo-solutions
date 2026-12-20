@@ -1,5 +1,6 @@
 package com.medilabo.front.controller;
 
+import com.medilabo.front.client.AssessmentClient;
 import com.medilabo.front.client.NoteClient;
 import com.medilabo.front.client.PatientClient;
 import com.medilabo.front.dto.NoteDto;
@@ -26,10 +27,13 @@ public class PatientController {
 
     private final PatientClient patientClient;
     private final NoteClient noteClient;
+    private final AssessmentClient assessmentClient;
 
-    public PatientController(PatientClient patientClient, NoteClient noteClient) {
+    public PatientController(PatientClient patientClient, NoteClient noteClient,
+                             AssessmentClient assessmentClient) {
         this.patientClient = patientClient;
         this.noteClient = noteClient;
+        this.assessmentClient = assessmentClient;
     }
 
     @GetMapping("/")
@@ -95,7 +99,7 @@ public class PatientController {
         return "redirect:/patients/{id}";
     }
 
-    // charge le patient (obligatoire) et ses notes (facultatives) pour la fiche
+    // charge le patient (obligatoire), ses notes et son niveau de risque (facultatifs) pour la fiche
     private void loadDetails(Long id, Model model) {
         try {
             model.addAttribute("patient", patientClient.findById(id));
@@ -108,6 +112,15 @@ public class PatientController {
             // le notes-service ne répond pas : on affiche quand même la fiche, avec un message à la place des notes
             log.warn("Notes indisponibles pour le patient {} : {}", id, e.getMessage());
             model.addAttribute("notesUnavailable", true);
+            // le risque se calcule avec les notes : sans elles, inutile de le demander
+            model.addAttribute("riskUnavailable", true);
+            return;
+        }
+        try {
+            model.addAttribute("assessment", assessmentClient.findByPatId(id));
+        } catch (HttpServerErrorException | ResourceAccessException e) {
+            log.warn("Niveau de risque indisponible pour le patient {} : {}", id, e.getMessage());
+            model.addAttribute("riskUnavailable", true);
         }
     }
 

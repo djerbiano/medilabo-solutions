@@ -34,6 +34,20 @@
 </section>
 
 <section>
+    <h2>Risque de diabète</h2>
+    <p th:if="${riskUnavailable}" class="risk-unavailable" role="alert">
+        Le niveau de risque est momentanément indisponible. Réessayez dans quelques instants.
+    </p>
+    <p th:unless="${riskUnavailable}" class="risk-level" th:switch="${assessment.riskLevel}">
+        <span th:case="'None'">Aucun risque (None)</span>
+        <span th:case="'Borderline'">Risque limité (Borderline)</span>
+        <span th:case="'InDanger'">Danger (In Danger)</span>
+        <span th:case="'EarlyOnset'">Apparition précoce (Early onset)</span>
+        <span th:case="*" th:text="${assessment.riskLevel}">Autre niveau</span>
+    </p>
+</section>
+
+<section>
     <h2>Notes du médecin</h2>
 
     <form th:action="@{/patients/{id}/notes(id=${patient.id})}" th:object="${newNote}" method="post">

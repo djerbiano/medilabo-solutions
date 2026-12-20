@@ -369,8 +369,8 @@ Le front affiche les pages HTML (Thymeleaf) et appelle uniquement le gateway.
 ### Prérequis
 
 - Java 21
-- `patient-service`, `notes-service` et `gateway` démarrés (voir ci-dessus). Sans `notes-service`, la fiche patient
-  s'affiche quand même, sans les notes.
+- `patient-service`, `notes-service`, `assessment-service` et `gateway` démarrés (voir ci-dessus). Sans `notes-service`
+  ou sans `assessment-service`, la fiche patient s'affiche quand même, avec un message à la place de ce qui manque.
 
 ### 1. Configurer les variables d'environnement
 
@@ -399,9 +399,12 @@ Le front est accessible sur http://localhost:8084. Depuis IntelliJ, régler le *
 | `GET`  | `/`                     | Redirige vers la liste des patients                                           |
 | `GET`  | `/patients`             | Liste des patients (liens « Voir » et « Modifier » sur chaque ligne)          |
 | `GET`  | `/patients/new`         | Formulaire d'ajout d'un patient                                               |
-| `GET`  | `/patients/{id}`        | Fiche patient : informations, notes du médecin (les plus récentes en premier) et formulaire d'ajout d'une note |
+| `GET`  | `/patients/{id}`        | Fiche patient : informations, niveau de risque de diabète, notes du médecin (les plus récentes en premier) et formulaire d'ajout d'une note |
 | `POST` | `/patients/{id}/notes`  | Ajoute une note au patient, puis revient sur sa fiche                         |
 | `GET`  | `/patients/{id}/edit`   | Formulaire de modification d'un patient                                       |
+
+Le niveau de risque est affiché avec les mots du sujet : « Aucun risque (None) », « Risque limité (Borderline) »,
+« Danger (In Danger) » ou « Apparition précoce (Early onset) ». Il est recalculé à chaque affichage de la fiche.
 
 Le patient de la note est pris dans l'URL, jamais dans le formulaire. Le contenu de la note est obligatoire.
 
@@ -424,10 +427,14 @@ Les pages d'erreur n'affichent jamais de détail technique (message d'exception,
 Le front n'attend pas indéfiniment le gateway : 2 s maximum pour se connecter, 10 s maximum pour recevoir la réponse
 (`gateway.connect-timeout` et `gateway.read-timeout` dans `application.properties`).
 
-Le patient est indispensable, les notes non :
+Le patient est indispensable, les notes et le niveau de risque non :
 
 | Panne                                            | Ce que voit l'utilisateur                                                                 |
 |--------------------------------------------------|-------------------------------------------------------------------------------------------|
 | `gateway` ou `patient-service` indisponible      | La page « Service momentanément indisponible » (**503**)                                  |
-| `notes-service` indisponible, sur la fiche       | La fiche avec les informations du patient et le message « Les notes sont momentanément indisponibles » |
+| `notes-service` indisponible, sur la fiche       | La fiche avec les informations du patient et les messages « Les notes sont momentanément indisponibles » et « Le niveau de risque est momentanément indisponible » |
+| `assessment-service` indisponible, sur la fiche  | La fiche avec les informations du patient, les notes et le message « Le niveau de risque est momentanément indisponible » |
 | `notes-service` indisponible, à l'ajout d'une note | La fiche avec le message « Le service des notes ne répond pas : la note n'a pas été enregistrée », le texte saisi est conservé |
+
+Le risque se calcule à partir des notes : si elles sont indisponibles, le front ne demande pas le risque. Il évite ainsi un
+appel inutile, et l'utilisateur n'attend pas deux fois.
