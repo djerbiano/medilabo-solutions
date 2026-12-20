@@ -1,0 +1,7 @@
+# Jamais de mots de passe dans l'image
+.env
+# Inutile dans l'image
+target/
+.mvn/
+.idea/
+*.iml
