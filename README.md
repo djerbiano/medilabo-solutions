@@ -278,19 +278,20 @@ chaque requête au bon microservice.
 ### Prérequis
 
 - Java 21
-- `patient-service` et `notes-service` démarrés (voir ci-dessus)
+- `patient-service`, `notes-service` et `assessment-service` démarrés (voir ci-dessus)
 
 ### 1. Configurer les variables d'environnement
 
 Copier `gateway/.env.example` en `gateway/.env`, puis choisir l'identifiant et le mot de passe de l'utilisateur
 autorisé.
 
-| Variable              | Rôle                          | Valeur par défaut       |
-|-----------------------|-------------------------------|-------------------------|
-| `GATEWAY_USERNAME`    | Identifiant de l'utilisateur  | Aucune (obligatoire)    |
-| `GATEWAY_PASSWORD`    | Mot de passe de l'utilisateur | Aucune (obligatoire)    |
-| `PATIENT_SERVICE_URL` | Adresse du `patient-service`  | `http://localhost:8081` |
-| `NOTES_SERVICE_URL`   | Adresse du `notes-service`    | `http://localhost:8082` |
+| Variable                 | Rôle                            | Valeur par défaut       |
+|--------------------------|---------------------------------|-------------------------|
+| `GATEWAY_USERNAME`       | Identifiant de l'utilisateur    | Aucune (obligatoire)    |
+| `GATEWAY_PASSWORD`       | Mot de passe de l'utilisateur   | Aucune (obligatoire)    |
+| `PATIENT_SERVICE_URL`    | Adresse du `patient-service`    | `http://localhost:8081` |
+| `NOTES_SERVICE_URL`      | Adresse du `notes-service`      | `http://localhost:8082` |
+| `ASSESSMENT_SERVICE_URL` | Adresse de l'`assessment-service` | `http://localhost:8083` |
 
 ### 2. Démarrer
 
@@ -303,16 +304,18 @@ Depuis IntelliJ, régler le *Working directory* sur `$MODULE_WORKING_DIR$`, comm
 
 ### Routes et sécurité
 
-| Chemin             | Service cible     |
-|--------------------|-------------------|
-| `/api/patients/**` | `patient-service` |
-| `/api/notes/**`    | `notes-service`   |
+| Chemin                | Service cible        |
+|-----------------------|----------------------|
+| `/api/patients/**`    | `patient-service`    |
+| `/api/notes/**`       | `notes-service`      |
+| `/api/assessments/**` | `assessment-service` |
 
 Toutes les requêtes doivent être authentifiées en HTTP Basic, sinon le gateway répond **401** :
 
 ```bash
 curl -u medecin:votre_mot_de_passe http://localhost:8080/api/patients
 curl -u medecin:votre_mot_de_passe http://localhost:8080/api/notes/patient/1
+curl -u medecin:votre_mot_de_passe http://localhost:8080/api/assessments/1
 ```
 
 ### Temps d'attente et services indisponibles
@@ -346,6 +349,18 @@ ainsi le **503** clair du `notes-service` au lieu d'un 504.
 |-------------------|--------------------------------------------------------------------------------------------------------|
 | 5 s (par défaut)  | **504** du gateway : `"error":"Gateway Timeout"`, sans dire quel service est en cause                  |
 | 8 s               | **503** du `notes-service` : `"detail":"Service patient indisponible, réessayez plus tard"` |
+
+La route `/api/assessments/**` attend jusqu'à 9 s. Chaque étage attend un peu plus que celui qu'il appelle : 8 s pour les
+notes dans l'`assessment-service`, 9 s dans le gateway, 10 s dans le front.
+
+| Situation                             | Réponse reçue par le client                           |
+|---------------------------------------|-------------------------------------------------------|
+| `patient-service` trop lent           | **503** « Service patient indisponible » après 5 s    |
+| `notes-service` trop lent             | **503** « Service notes indisponible » après 8 s      |
+| Les deux lents en même temps          | **504** du gateway après 9 s                          |
+
+Au pire, les deux appels pourraient durer 17 s (2 + 5 + 2 + 8). Le gateway coupe volontairement avant : l'utilisateur
+n'attend pas 17 s pour recevoir une erreur.
 
 ## Lancer le front en local
 
