@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.1.2</version>
+		<version>4.2.1</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.medilabo</groupId>
@@ -28,7 +28,9 @@
 	</scm>
 	<properties>
 		<java.version>21</java.version>
-		<spring-cloud.version>2025.1.4</spring-cloud.version>
+		<!-- Corrige des failles de Jackson 3.1.9. À retirer quand Spring Boot fournira cette version ou une plus récente -->
+		<jackson-bom.version>3.1.10</jackson-bom.version>
+		<spring-cloud.version>2026.0.1</spring-cloud.version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -53,6 +55,12 @@
 	</dependencies>
 	<dependencyManagement>
 		<dependencies>
+			<!-- Corrige des failles de Bouncy Castle 1.86, apporté par Spring Cloud. À retirer quand Spring Cloud fournira cette version ou une plus récente -->
+			<dependency>
+				<groupId>org.bouncycastle</groupId>
+				<artifactId>bcprov-jdk18on</artifactId>
+				<version>1.87</version>
+			</dependency>
 			<dependency>
 				<groupId>org.springframework.cloud</groupId>
 				<artifactId>spring-cloud-dependencies</artifactId>

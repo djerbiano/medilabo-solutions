@@ -12,7 +12,7 @@ Application en microservices d'aide à la détection du risque de diabète de ty
 | `gateway`            | Point d'entrée unique et sécurité     | Aucune          | 8080 | En cours |
 | `front`              | Interface utilisateur                 | Aucune          | 8084 | En cours |
 
-Stack : Java 21, Spring Boot 4.1.2, Maven.
+Stack : Java 21, Spring Boot 4.2.1, Spring Cloud 2026.0.1 (gateway), Maven.
 
 ## Lancer le patient-service en local
 
