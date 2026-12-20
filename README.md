@@ -114,7 +114,6 @@ Toutes les erreurs sont renvoyées au format standard `ProblemDetail` (RFC 9457,
   "title": "Bad Request",
   "status": 400,
   "detail": "Données invalides",
-  "instance": "/api/patients",
   "errors": {
     "lastName": "Le nom est obligatoire",
     "birthDate": "La date de naissance ne peut pas être dans le futur"
