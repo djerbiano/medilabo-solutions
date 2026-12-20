@@ -9,6 +9,7 @@ import com.medilabo.assessment.model.RiskLevel;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.text.Normalizer;
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.List;
@@ -43,7 +44,10 @@ public class AssessmentService {
         for (NoteDto note : notes) {
             allNotes.append(note.content().toLowerCase()).append("\n");
         }
-        String text = allNotes.toString();
+        // Un « é » peut être enregistré de deux façons : « é » (1 caractère) ou « e » + accent (2 caractères,
+        // par exemple dans un texte copié depuis un PDF). À l'écran c'est pareil, mais contains ne trouve pas le terme.
+        // Normalizer remet tous les accents en 1 caractère (forme NFC), comme dans TRIGGER_TERMS.
+        String text = Normalizer.normalize(allNotes.toString(), Normalizer.Form.NFC);
 
         int count = 0;
         for (String term : TRIGGER_TERMS) {

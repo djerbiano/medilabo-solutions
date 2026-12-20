@@ -248,6 +248,8 @@ Termes déclencheurs cherchés dans toutes les notes du patient : Hémoglobine A
 Fumeur/Fumeuse, Anormal, Cholestérol, Vertige, Rechute, Réaction, Anticorps.
 
 - Les majuscules et minuscules sont ignorées.
+- Les accents sont reconnus quelle que soit leur forme Unicode (« é » en un seul caractère, ou « e » suivi d'un accent,
+  par exemple dans un texte copié depuis un PDF).
 - Chaque terme compte une seule fois, même s'il apparaît dans plusieurs notes.
 - Fumeur et Fumeuse forment un seul terme.
 - « Vertige » trouve aussi « Vertiges », « Anormal » trouve aussi « anormale(s) ».
