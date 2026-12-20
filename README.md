@@ -14,6 +14,25 @@ Application en microservices d'aide à la détection du risque de diabète de ty
 
 Stack : Java 21, Spring Boot 4.2.1, Spring Cloud 2026.0.1 (gateway), Maven.
 
+## Images Docker
+
+Chaque microservice a son `Dockerfile`, dans son dossier. Pour l'instant : `patient-service`.
+
+```bash
+docker build -t medilabo/patient-service ./patient-service
+```
+
+La construction se fait en deux étapes :
+
+1. Une image avec Maven compile l'application.
+2. L'image finale ne garde que Java et l'application : ni Maven, ni code source. Elle est environ 3 fois plus petite
+   (400 Mo au lieu de 1,4 Go).
+
+- L'application ne tourne pas en administrateur (`root`) dans le conteneur.
+- Le fichier `.env` n'entre jamais dans l'image (`.dockerignore`) : les mots de passe sont donnés au lancement du
+  conteneur.
+- Les tests ne sont pas lancés pendant la construction, car ils ont besoin d'une base de données.
+
 ## Lancer le patient-service en local
 
 ### Prérequis
