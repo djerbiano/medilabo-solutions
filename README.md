@@ -210,9 +210,9 @@ fait celui qui l'appelle.
 
 ### API
 
-| Verbe | URL                        | Rôle                                   | Réponse  |
-|-------|----------------------------|----------------------------------------|----------|
-| `GET` | `/api/assessments/{patId}` | Niveau de risque de diabète du patient | 200, 400 |
+| Verbe | URL                        | Rôle                                   | Réponse              |
+|-------|----------------------------|----------------------------------------|----------------------|
+| `GET` | `/api/assessments/{patId}` | Niveau de risque de diabète du patient | 200, 400, 404 ou 503 |
 
 Exemple de réponse :
 
@@ -226,6 +226,21 @@ Exemple de réponse :
 `riskLevel` vaut `None`, `Borderline`, `InDanger` ou `EarlyOnset`, comme dans les réponses attendues du sujet. Les
 niveaux vont du moins grave au plus grave : `EarlyOnset` (apparition précoce) est le plus grave, le diabète apparaît
 déjà.
+
+### Erreurs
+
+Même format `ProblemDetail` que le `patient-service`.
+
+| Code | Cas                                                                                                    |
+|------|--------------------------------------------------------------------------------------------------------|
+| 400  | `patId` non numérique                                                                                  |
+| 404  | Patient introuvable dans le `patient-service`, URL inexistante                                         |
+| 405  | Méthode HTTP non autorisée (seul `GET` existe)                                                         |
+| 503  | `patient-service` ou `notes-service` arrêté, en erreur ou trop lent (voir « Temps d'attente »)         |
+
+Le message du 503 dit quel service est en cause (`Service notes indisponible, réessayez plus tard`). La cause technique
+n'est pas envoyée au client : elle est écrite dans les logs, au niveau `WARN`. Si les notes sont indisponibles, le
+service répond 503 et jamais `None` : un risque calculé sans les notes serait faux.
 
 ### Calcul du risque
 
