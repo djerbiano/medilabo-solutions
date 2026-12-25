@@ -175,7 +175,7 @@ Exemple de corps pour `POST` / `PUT` (`address` et `phone` sont facultatifs, `ge
 
 ### Erreurs
 
-Toutes les erreurs sont renvoyées au format standard `ProblemDetail` (RFC 9457,
+Les erreurs du tableau ci-dessous sont renvoyées au format standard `ProblemDetail` (RFC 9457,
 `Content-Type: application/problem+json`) :
 
 ```json
@@ -196,6 +196,7 @@ Toutes les erreurs sont renvoyées au format standard `ProblemDetail` (RFC 9457,
 | 404  | Patient introuvable, URL inexistante                                                                |
 | 405  | Méthode HTTP non autorisée (par exemple `DELETE`)                                                   |
 | 409  | Patient déjà existant : même prénom, nom et date de naissance (majuscules et accents ignorés)       |
+| 415  | Corps de la requête envoyé dans un autre format que JSON                                            |
 
 ## Lancer le notes-service en local
 
@@ -254,6 +255,7 @@ Même format `ProblemDetail` que le `patient-service`.
 | 400  | Données invalides (détail par champ dans `errors`), `patId` non numérique, JSON illisible             |
 | 404  | Patient introuvable dans le `patient-service`, URL inexistante                                        |
 | 405  | Méthode HTTP non autorisée (par exemple `DELETE`)                                                     |
+| 415  | Corps de la requête envoyé dans un autre format que JSON                                              |
 | 503  | `patient-service` arrêté ou trop lent (plus de 2 s pour se connecter ou 5 s pour répondre) |
 
 ## Lancer l'assessment-service en local
