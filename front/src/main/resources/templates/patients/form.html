@@ -2,7 +2,7 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title th:text="${patient.id == null} ? 'Ajouter un patient - MédiLabo' : 'Modifier un patient - MédiLabo'">Patient
+    <title th:text="${id == null} ? 'Ajouter un patient - MédiLabo' : 'Modifier un patient - MédiLabo'">Patient
         - MédiLabo</title>
     <style>
         .error {
@@ -11,10 +11,10 @@
     </style>
 </head>
 <body>
-<h1 th:text="${patient.id == null} ? 'Ajouter un patient' : 'Modifier un patient'">Patient</h1>
+<h1 th:text="${id == null} ? 'Ajouter un patient' : 'Modifier un patient'">Patient</h1>
 
-<form id="patientForm" th:action="${patient.id == null} ? @{/patients} : @{/patients/{id}(id=${patient.id})}"
-      th:data-fresh-url="${patient.id == null} ? @{/patients/new} : @{/patients/{id}/edit(id=${patient.id})}"
+<form id="patientForm" th:action="${id == null} ? @{/patients} : @{/patients/{id}(id=${id})}"
+      th:data-fresh-url="${id == null} ? @{/patients/new} : @{/patients/{id}/edit(id=${id})}"
       th:object="${patient}" method="post" autocomplete="off">
     <input type="hidden" th:field="*{id}">
     <p class="error" th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}">Erreur globale</p>
