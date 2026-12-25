@@ -38,6 +38,56 @@ La construction se fait en deux étapes :
 - Les tests ne sont pas lancés pendant la construction : ils ont besoin d'une base de données ou des mots de passe du
   `.env`. Ils sont lancés avant, sur le poste de développement.
 
+## Lancer toute l'application avec Docker
+
+Le fichier `docker-compose.yml` lance les 5 microservices, MySQL et MongoDB.
+
+### Prérequis
+
+- Docker Desktop démarré
+- Ports 8080 et 8084 libres (gateway et front lancés depuis IntelliJ arrêtés)
+
+### 1. Créer le fichier `.env`
+
+À la racine du projet, copier `.env.example` en `.env` et remplacer chaque `VOTRE_PWD` par un mot de passe :
+
+| Variable              | Rôle                                               |
+|-----------------------|----------------------------------------------------|
+| `MYSQL_ROOT_PASSWORD` | Administrateur de MySQL                            |
+| `DB_USERNAME`         | Utilisateur MySQL du patient-service               |
+| `DB_PASSWORD`         | Son mot de passe                                   |
+| `MONGO_USERNAME`      | Utilisateur MongoDB du notes-service               |
+| `MONGO_PASSWORD`      | Son mot de passe                                   |
+| `GATEWAY_USERNAME`    | Utilisateur du gateway (utilisé aussi par le front) |
+| `GATEWAY_PASSWORD`    | Son mot de passe                                   |
+
+N'utiliser que des lettres et des chiffres : un `@` ou un `/` casserait l'adresse de MongoDB.
+Les bases et les utilisateurs sont créés au premier démarrage, avec ces valeurs.
+
+### 2. Lancer
+
+```bash
+docker compose up -d --build
+```
+
+- Front : http://localhost:8084/patients
+- Gateway : http://localhost:8080 (authentification HTTP Basic)
+
+Seuls le front et le gateway sont ouverts sur le PC. Les bases et les autres services ne sont joignables
+qu'entre conteneurs, par leur nom (`mysql`, `patient-service`...).
+
+### 3. Arrêter
+
+```bash
+docker compose down      # arrête et supprime les conteneurs, les données restent
+docker compose down -v   # supprime aussi les données (volumes mysql-data et mongo-data)
+```
+
+- Les données sont gardées dans deux volumes Docker : elles survivent à la destruction des conteneurs.
+- Un conteneur qui plante est relancé tout seul par Docker (`restart: on-failure`). C'est le cas du patient-service
+  au premier lancement, tant que MySQL n'est pas prêt.
+- Les conteneurs sont à l'heure de Paris (`TZ`), sinon la date des notes serait en UTC.
+
 ## Lancer le patient-service en local
 
 ### Prérequis

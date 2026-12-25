@@ -1,0 +1,85 @@
+# Lance toute l'application : 2 bases de données + 5 microservices
+# Les ${...} sont lus dans le fichier .env, à côté de ce fichier (modèle : .env.example)
+# restart: on-failure : Docker relance un conteneur qui plante (ex. patient-service si MySQL n'est pas encore prêt)
+# Sur un serveur, mettre plutôt unless-stopped : relance aussi les conteneurs après un redémarrage de la machine
+services:
+
+  mysql:
+    image: mysql:8.0
+    restart: on-failure
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      # Base et utilisateur créés au premier démarrage
+      MYSQL_DATABASE: medilabo_patient
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    # Les données restent dans le volume, même si le conteneur est détruit
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+  mongodb:
+    image: mongo:9.0
+    restart: on-failure
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+    volumes:
+      - mongo-data:/data/db
+
+  # Dans Docker, chaque service se joint par son nom (mysql, patient-service...) et non par localhost
+  # TZ : heure française, sinon les conteneurs sont à l'heure UTC (date des notes, calcul de l'âge, logs)
+  patient-service:
+    build: ./patient-service
+    restart: on-failure
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/medilabo_patient
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      TZ: Europe/Paris
+
+  notes-service:
+    build: ./notes-service
+    restart: on-failure
+    environment:
+      # medilabo_notes : base des notes, créée par MongoDB à la première écriture
+      # authSource=admin : le mot de passe est vérifié dans la base admin, où l'image mongo crée l'utilisateur
+      MONGODB_URI: mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongodb:27017/medilabo_notes?authSource=admin
+      PATIENT_SERVICE_URL: http://patient-service:8081
+      TZ: Europe/Paris
+
+  assessment-service:
+    build: ./assessment-service
+    restart: on-failure
+    environment:
+      PATIENT_SERVICE_URL: http://patient-service:8081
+      NOTES_SERVICE_URL: http://notes-service:8082
+      TZ: Europe/Paris
+
+  # Seuls le gateway et le front sont ouverts sur le PC (ports:) ; les bases et les autres services restent internes
+  gateway:
+    build: ./gateway
+    restart: on-failure
+    environment:
+      PATIENT_SERVICE_URL: http://patient-service:8081
+      NOTES_SERVICE_URL: http://notes-service:8082
+      ASSESSMENT_SERVICE_URL: http://assessment-service:8083
+      GATEWAY_USERNAME: ${GATEWAY_USERNAME}
+      GATEWAY_PASSWORD: ${GATEWAY_PASSWORD}
+      TZ: Europe/Paris
+    ports:
+      - "8080:8080"
+
+  front:
+    build: ./front
+    restart: on-failure
+    environment:
+      GATEWAY_URL: http://gateway:8080
+      GATEWAY_USERNAME: ${GATEWAY_USERNAME}
+      GATEWAY_PASSWORD: ${GATEWAY_PASSWORD}
+      TZ: Europe/Paris
+    ports:
+      - "8084:8084"
+
+volumes:
+  mysql-data:
+  mongo-data:
