@@ -88,6 +88,20 @@ docker compose down -v   # supprime aussi les données (volumes mysql-data et mo
   au premier lancement, tant que MySQL n'est pas prêt.
 - Les conteneurs sont à l'heure de Paris (`TZ`), sinon la date des notes serait en UTC.
 
+### Un service reste « indisponible » après un redémarrage
+
+**Quand :** plusieurs services ont été relancés, mais pas le gateway. `docker compose ps` les affiche bien `Up`,
+pourtant la fiche patient indique que les notes ou le risque sont indisponibles.
+
+**Pourquoi :** en redémarrant, un conteneur peut changer d'adresse IP. Le gateway garde l'ancienne en mémoire pendant
+quelques minutes et appelle donc la mauvaise adresse.
+
+**Solution :** redémarrer le gateway, qui redemande alors les bonnes adresses :
+
+```bash
+docker compose restart gateway
+```
+
 ## Lancer le patient-service en local
 
 ### Prérequis
