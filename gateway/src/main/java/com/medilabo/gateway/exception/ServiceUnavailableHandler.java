@@ -10,7 +10,7 @@ import org.springframework.web.server.ServerWebExchange;
 import org.springframework.web.server.WebExceptionHandler;
 import reactor.core.publisher.Mono;
 
-import java.net.ConnectException;
+import java.io.IOException;
 
 // Service arrêté ou injoignable : on répond 503 au lieu du 500 par défaut
 @Component
@@ -20,7 +20,7 @@ public class ServiceUnavailableHandler implements WebExceptionHandler {
 
     @Override
     public Mono<Void> handle(ServerWebExchange exchange, Throwable ex) {
-        if (ex instanceof ConnectException) {
+        if (ex instanceof IOException) {
             log.warn("Service injoignable : {}", ex.getMessage());
             return Mono.error(new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE));
         }

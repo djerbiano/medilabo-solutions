@@ -400,6 +400,8 @@ Le gateway n'attend pas indéfiniment les services : 2 s maximum pour se connect
 |---------------------------------------------------------------|-------------------------------------------------------------|
 | Service arrêté (connexion refusée)                            | **503 Service Unavailable** immédiat                        |
 | Service injoignable (connexion impossible en 2 s)             | **503 Service Unavailable** après 2 s                       |
+| Service introuvable (par exemple conteneur supprimé)           | **503 Service Unavailable**                                 |
+| Connexion coupée pendant la requête                           | **503 Service Unavailable**                                 |
 | Service joint mais trop lent (pas de réponse dans le délai)   | **504 Gateway Timeout**                                     |
 
 Exemple de réponse 503 (même format que les autres erreurs du gateway) :
