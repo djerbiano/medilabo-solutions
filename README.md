@@ -359,6 +359,15 @@ Choix faits là où le sujet n'est pas précis :
 Les 4 patients de test donnent les résultats attendus par le sujet : 1 `None`, 2 `Borderline`, 3 `InDanger`,
 4 `EarlyOnset`.
 
+### Tests et couverture
+
+```bash
+./mvnw test
+```
+
+JaCoCo mesure la partie du code exécutée par les tests. Le rapport s'ouvre dans le navigateur :
+`target/site/jacoco/index.html`.
+
 ## Lancer le gateway en local
 
 Le gateway est le point d'entrée unique de l'application (port **8080**) : il vérifie l'authentification puis transmet
