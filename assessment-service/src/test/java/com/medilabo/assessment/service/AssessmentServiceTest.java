@@ -6,6 +6,7 @@ import com.medilabo.assessment.dto.AssessmentDto;
 import com.medilabo.assessment.dto.NoteDto;
 import com.medilabo.assessment.dto.PatientDto;
 import com.medilabo.assessment.exception.PatientNotFoundException;
+import com.medilabo.assessment.exception.ServiceUnavailableException;
 import com.medilabo.assessment.model.RiskLevel;
 import org.junit.jupiter.api.Test;
 
@@ -146,5 +147,14 @@ class AssessmentServiceTest {
 
         // Patient inconnu : on ne demande pas ses notes
         verify(noteClient, never()).findByPatId(999L);
+    }
+
+    // Notes indisponibles : une erreur, jamais un niveau de risque calculé sans les notes
+    @Test
+    void evaluateRisk_notesUnavailable() {
+        when(patientClient.findById(1L)).thenReturn(new PatientDto(1L, LocalDate.now().minusYears(25), 'M'));
+        when(noteClient.findByPatId(1L)).thenThrow(new ServiceUnavailableException("notes", null));
+
+        assertThrows(ServiceUnavailableException.class, () -> assessmentService.evaluateRisk(1L));
     }
 }
