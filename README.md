@@ -198,6 +198,16 @@ Les erreurs du tableau ci-dessous sont renvoyées au format standard `ProblemDet
 | 409  | Patient déjà existant : même prénom, nom et date de naissance (majuscules et accents ignorés)       |
 | 415  | Corps de la requête envoyé dans un autre format que JSON                                            |
 
+### Tests et couverture
+
+MySQL doit être démarré et le fichier `.env` créé : un des tests démarre toute l'application, avec sa base.
+
+```bash
+./mvnw test
+```
+
+Le rapport de couverture JaCoCo est dans `target/site/jacoco/index.html`.
+
 ## Lancer le notes-service en local
 
 ### Prérequis
