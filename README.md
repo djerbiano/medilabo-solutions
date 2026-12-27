@@ -268,6 +268,17 @@ Même format `ProblemDetail` que le `patient-service`.
 | 415  | Corps de la requête envoyé dans un autre format que JSON                                              |
 | 503  | `patient-service` arrêté ou trop lent (plus de 2 s pour se connecter ou 5 s pour répondre) |
 
+### Tests et couverture
+
+MongoDB doit être démarré et le fichier `.env` créé : un des tests démarre toute l'application, avec sa base.
+`patient-service` n'a pas besoin d'être démarré.
+
+```bash
+./mvnw test
+```
+
+Le rapport de couverture JaCoCo est dans `target/site/jacoco/index.html`.
+
 ## Lancer l'assessment-service en local
 
 Le service calcule le niveau de risque de diabète d'un patient à partir de son âge, de son genre et des termes
