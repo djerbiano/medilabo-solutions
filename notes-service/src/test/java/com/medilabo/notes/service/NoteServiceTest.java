@@ -41,6 +41,9 @@ class NoteServiceTest {
         assertEquals("Poids stable", notes.get(1).content());
     }
 
+    // doThrow = « lance cette exception quand on appelle checkPatientExists(999) ».
+    // On n'écrit pas when(...).thenThrow(...) comme d'habitude, car checkPatientExists ne rend rien (void) :
+    // Java refuse une méthode void à l'intérieur de when(...).
     @Test
     void findByPatId_unknownPatient() {
         doThrow(new PatientNotFoundException(999L)).when(patientClient).checkPatientExists(999L);
