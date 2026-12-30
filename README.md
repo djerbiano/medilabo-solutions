@@ -483,6 +483,17 @@ notes dans l'`assessment-service`, 9 s dans le gateway, 10 s dans le front.
 Au pire, les deux appels pourraient durer 17 s (2 + 5 + 2 + 8). Le gateway coupe volontairement avant : l'utilisateur
 n'attend pas 17 s pour recevoir une erreur.
 
+### Tests et couverture
+
+Le fichier `.env` doit être créé : un des tests démarre toute l'application, qui a besoin de l'identifiant et du mot de
+passe. Les autres services n'ont pas besoin d'être démarrés.
+
+```bash
+./mvnw test
+```
+
+Le rapport de couverture JaCoCo est dans `target/site/jacoco/index.html`.
+
 ## Lancer le front en local
 
 Le front affiche les pages HTML (Thymeleaf) et appelle uniquement le gateway.
