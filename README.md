@@ -570,3 +570,14 @@ Le patient est indispensable, les notes et le niveau de risque non :
 
 Le risque se calcule à partir des notes : si elles sont indisponibles, le front ne demande pas le risque. Il évite ainsi un
 appel inutile, et l'utilisateur n'attend pas deux fois.
+
+### Tests et couverture
+
+Le fichier `.env` doit être créé : un des tests démarre toute l'application, qui a besoin de l'identifiant et du mot de
+passe. Le gateway et les autres services n'ont pas besoin d'être démarrés.
+
+```bash
+./mvnw test
+```
+
+Le rapport de couverture JaCoCo est dans `target/site/jacoco/index.html`.
