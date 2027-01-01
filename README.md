@@ -4,13 +4,13 @@ Application en microservices d'aide à la détection du risque de diabète de ty
 
 ## Architecture
 
-| Service              | Rôle                                  | Base de données | Port | État     |
-|----------------------|---------------------------------------|-----------------|------|----------|
-| `patient-service`    | Gestion des informations personnelles | MySQL           | 8081 | En cours |
-| `notes-service`      | Notes des médecins sur les patients   | MongoDB         | 8082 | En cours |
-| `assessment-service` | Évaluation du risque de diabète       | Aucune          | 8083 | En cours |
-| `gateway`            | Point d'entrée unique et sécurité     | Aucune          | 8080 | En cours |
-| `front`              | Interface utilisateur                 | Aucune          | 8084 | En cours |
+| Service              | Rôle                                  | Base de données | Port |
+|----------------------|---------------------------------------|-----------------|------|
+| `patient-service`    | Gestion des informations personnelles | MySQL           | 8081 |
+| `notes-service`      | Notes des médecins sur les patients   | MongoDB         | 8082 |
+| `assessment-service` | Évaluation du risque de diabète       | Aucune          | 8083 |
+| `gateway`            | Point d'entrée unique et sécurité     | Aucune          | 8080 |
+| `front`              | Interface utilisateur                 | Aucune          | 8084 |
 
 Stack : Java 21, Spring Boot 4.2.1, Spring Cloud 2026.0.1 (gateway), Maven.
 
