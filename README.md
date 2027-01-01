@@ -595,3 +595,27 @@ passe. Le gateway et les autres services n'ont pas besoin d'être démarrés.
 ```
 
 Le rapport de couverture JaCoCo est dans `target/site/jacoco/index.html`.
+
+## Green Code
+
+Le Green Code consiste à rendre le même service en consommant moins de ressources : processeur, mémoire, réseau et
+stockage.
+
+### Déjà appliqué
+
+- **Images Docker légères** : l'image finale contient seulement un petit Linux, le JRE (pour exécuter le `.jar`) et le
+  `.jar`, sans Maven ni code source.
+- **Index MongoDB sur `patId`** : la recherche des notes d'un patient ne parcourt pas toute la collection.
+- **Appel inutile évité** : si les notes sont indisponibles, le front ne demande pas le niveau de risque.
+- **Moins de logs** : les requêtes SQL ne sont plus affichées.
+
+### Actions à mener
+
+1. **Mesurer la consommation** : suivre le processeur et la mémoire des conteneurs avec `docker stats`, avant et après
+   chaque amélioration.
+2. **Ajouter une pagination** : la liste charge tous les patients d'un coup. En charger 20 par page suffirait.
+3. **Limiter la mémoire des conteneurs** : aucun n'a de maximum aujourd'hui. Le fixer d'après un test de charge
+   permettrait de choisir un serveur plus petit.
+4. **Regrouper les services si l'application reste petite** : le front, les notes et le risque dépendent de
+   `patient-service`, et chaque service a sa propre machine Java. Une seule application consommerait moins de mémoire et
+   ferait moins d'appels réseau.
