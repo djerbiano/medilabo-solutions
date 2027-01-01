@@ -2,9 +2,14 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
     <title>Contenu trop volumineux - MédiLabo</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+<header>
+    <span class="brand"><img th:src="@{/images/logo.png}" alt="">MédiLabo Solutions</span>
+</header>
 <h1>Contenu trop volumineux</h1>
 <p>Le texte envoyé est trop volumineux pour être enregistré (2 Mo maximum, soit environ 1000 pages).</p>
 <p>Pour une note très longue, découpez-la en plusieurs notes plus courtes.</p>

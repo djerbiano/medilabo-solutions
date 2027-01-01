@@ -2,9 +2,14 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
     <title>Service indisponible - MédiLabo</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+<header>
+    <span class="brand"><img th:src="@{/images/logo.png}" alt="">MédiLabo Solutions</span>
+</header>
 <h1>Service momentanément indisponible</h1>
 <p>Le serveur ne répond pas pour le moment. Réessayez dans quelques instants.</p>
 <p><a th:href="@{/patients}">Réessayer</a></p>

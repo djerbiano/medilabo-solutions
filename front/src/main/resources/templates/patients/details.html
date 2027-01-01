@@ -2,20 +2,14 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
     <title th:text="|${patient.firstName} ${patient.lastName} - MédiLabo|">Patient - MédiLabo</title>
-    <style>
-        .note-content {
-            /* Affiche la note comme le médecin l'a tapée : garde les retours à la ligne et les espaces.
-               Sans cette ligne, le navigateur met tout à la suite et réduit les espaces à un seul */
-            white-space: pre-wrap;
-        }
-
-        .error {
-            color: red;
-        }
-    </style>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body th:data-fresh-url="@{/patients/{id}(id=${patient.id})}">
+<header>
+    <span class="brand"><img th:src="@{/images/logo.png}" alt="">MédiLabo Solutions</span>
+</header>
 <p><a th:href="@{/patients}">Retour à la liste des patients</a></p>
 
 <h1 th:text="|${patient.firstName} ${patient.lastName}|">Prénom Nom</h1>
@@ -41,10 +35,10 @@
         Le niveau de risque est momentanément indisponible. Réessayez dans quelques instants.
     </p>
     <p th:unless="${riskUnavailable}" class="risk-level" th:switch="${assessment.riskLevel}">
-        <span th:case="'None'">Aucun risque (None)</span>
-        <span th:case="'Borderline'">Risque limité (Borderline)</span>
-        <span th:case="'InDanger'">Danger (In Danger)</span>
-        <span th:case="'EarlyOnset'">Apparition précoce (Early onset)</span>
+        <span class="none" th:case="'None'">Aucun risque (None)</span>
+        <span class="borderline" th:case="'Borderline'">Risque limité (Borderline)</span>
+        <span class="in-danger" th:case="'InDanger'">Danger (In Danger)</span>
+        <span class="early-onset" th:case="'EarlyOnset'">Apparition précoce (Early onset)</span>
         <span th:case="*" th:text="${assessment.riskLevel}">Autre niveau</span>
     </p>
 </section>
@@ -55,7 +49,7 @@
     <form th:action="@{/patients/{id}/notes(id=${patient.id})}" th:object="${newNote}" method="post">
         <p class="error" th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}" role="alert">Erreur globale</p>
         <p>
-            <label for="content">Nouvelle note *</label><br>
+            <label for="content">Nouvelle note *</label>
             <textarea id="content" th:field="*{content}" rows="5" cols="60"></textarea>
             <span class="error" th:if="${#fields.hasErrors('content')}" th:errors="*{content}">Erreur</span>
         </p>

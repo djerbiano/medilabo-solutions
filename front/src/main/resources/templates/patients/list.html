@@ -2,21 +2,19 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
     <title>Patients - MédiLabo</title>
-    <style>
-        table, th, td {
-            border: 1px solid black;
-            border-collapse: collapse;
-            padding: 4px 8px;
-        }
-    </style>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<form th:action="@{/logout}" method="post">
-    <button type="submit">Se déconnecter</button>
-</form>
+<header>
+    <span class="brand"><img th:src="@{/images/logo.png}" alt="">MédiLabo Solutions</span>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Se déconnecter</button>
+    </form>
+</header>
 <h1>Liste des patients</h1>
-<p><a th:href="@{/patients/new}">Ajouter un patient</a></p>
+<p><a class="button" th:href="@{/patients/new}">Ajouter un patient</a></p>
 <p th:if="${patients.isEmpty()}">Aucun patient enregistré.</p>
 
 <table th:unless="${patients.isEmpty()}">

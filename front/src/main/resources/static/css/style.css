@@ -1,0 +1,215 @@
+/* Couleurs du logo. Boutons en bleu : le rouge signale déjà les erreurs et le risque le plus grave */
+:root {
+    --red: #d6382a;
+    --main: #0b6e99;
+    --main-dark: #0a5273;
+    --text: #1f2937;
+    --border: #cfe3ec;
+    --light: #eef8fc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: linear-gradient(135deg, #c5e9f5, #f3fbfe 50%, #b3e1f3);
+}
+
+body {
+    max-width: 1150px;
+    margin: 32px auto;
+    padding: 24px 40px 40px;
+    background: white;
+    border-top: 6px solid var(--red);
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--red);
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.brand img {
+    height: 43px;
+}
+
+h2 {
+    margin-top: 36px;
+    color: var(--main-dark);
+}
+
+a {
+    color: var(--main);
+}
+
+button, .button {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 1px solid var(--main);
+    border-radius: 6px;
+    background: var(--main);
+    color: white;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover, .button:hover {
+    background: var(--main-dark);
+}
+
+button:disabled {
+    opacity: 0.5;
+}
+
+header button {
+    background: white;
+    color: var(--main);
+}
+
+header button:hover {
+    background: var(--light);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    background: var(--light);
+    color: var(--main-dark);
+}
+
+tbody tr:hover {
+    background: var(--light);
+}
+
+td:last-child {
+    white-space: nowrap;
+}
+
+label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+input, select, textarea {
+    width: 100%;
+    max-width: 420px;
+    padding: 9px;
+    border: 1px solid #7b8a8f;
+    border-radius: 6px;
+    font: inherit;
+}
+
+textarea {
+    max-width: none;
+}
+
+.error {
+    display: block;
+    color: #b91c1c;
+}
+
+dl {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 8px;
+}
+
+dt {
+    font-weight: 600;
+}
+
+dd {
+    margin: 0;
+}
+
+.risk-level span {
+    padding: 8px 16px;
+    border-radius: 6px;
+    background: var(--light);
+    font-weight: 600;
+}
+
+.risk-level .none {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.risk-level .borderline {
+    background: #fef3c7;
+    color: #854d0e;
+}
+
+.risk-level .in-danger {
+    background: #fed7aa;
+    color: #9a3412;
+}
+
+.risk-level .early-onset {
+    background: #b91c1c;
+    color: white;
+}
+
+.risk-unavailable, .notes-unavailable {
+    padding: 10px 16px;
+    border-radius: 6px;
+    background: #fef3c7;
+}
+
+article {
+    margin-top: 16px;
+    padding: 12px 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+article h3 {
+    margin: 0;
+    color: var(--main-dark);
+    font-size: 1rem;
+}
+
+.note-content {
+    /* Garde les retours à la ligne et les espaces de la note (exigence du sujet) */
+    white-space: pre-wrap;
+    /* Coupe un mot trop long au lieu de le laisser sortir de la page */
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+    body {
+        margin: 0;
+        padding: 16px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}

@@ -2,15 +2,15 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
     <title th:text="${id == null} ? 'Ajouter un patient - MédiLabo' : 'Modifier un patient - MédiLabo'">Patient
         - MédiLabo</title>
-    <style>
-        .error {
-            color: red;
-        }
-    </style>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+<header>
+    <span class="brand"><img th:src="@{/images/logo.png}" alt="">MédiLabo Solutions</span>
+</header>
 <h1 th:text="${id == null} ? 'Ajouter un patient' : 'Modifier un patient'">Patient</h1>
 
 <form id="patientForm" th:action="${id == null} ? @{/patients} : @{/patients/{id}(id=${id})}"
