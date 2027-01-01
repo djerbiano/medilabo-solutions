@@ -551,6 +551,8 @@ Le niveau de risque est affiché avec les mots du sujet : « Aucun risque (None)
 
 Le patient de la note est pris dans l'URL, jamais dans le formulaire. Le contenu de la note est obligatoire.
 
+Les notes sont affichées avec leur mise en forme d'origine : retours à la ligne et espaces (exigence du sujet).
+
 La taille des notes n'est pas limitée par l'application (exigence du sujet). Seule reste la limite par défaut de Tomcat :
 2 Mo par formulaire (environ 1000 pages de texte).
 
