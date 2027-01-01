@@ -70,7 +70,7 @@ Les bases et les utilisateurs sont créés au premier démarrage, avec ces valeu
 docker compose up -d --build
 ```
 
-- Front : http://localhost:8084/patients
+- Front : http://localhost:8084/patients (page de connexion : `GATEWAY_USERNAME` et `GATEWAY_PASSWORD` du `.env`)
 - Gateway : http://localhost:8080 (authentification HTTP Basic)
 
 Seuls le front et le gateway sont ouverts sur le PC. Les bases et les autres services ne sont joignables
@@ -511,8 +511,8 @@ Copier `front/.env.example` en `front/.env`, puis renseigner les mêmes identifi
 | Variable           | Rôle                           | Valeur par défaut       |
 |--------------------|--------------------------------|-------------------------|
 | `GATEWAY_URL`      | Adresse du gateway             | `http://localhost:8080` |
-| `GATEWAY_USERNAME` | Identifiant envoyé au gateway  | Aucune (obligatoire)    |
-| `GATEWAY_PASSWORD` | Mot de passe envoyé au gateway | Aucune (obligatoire)    |
+| `GATEWAY_USERNAME` | Identifiant envoyé au gateway, et demandé sur la page de connexion  | Aucune (obligatoire)    |
+| `GATEWAY_PASSWORD` | Mot de passe envoyé au gateway, et demandé sur la page de connexion | Aucune (obligatoire)    |
 
 ### 2. Démarrer
 
@@ -524,10 +524,21 @@ cd front
 Le front est accessible sur http://localhost:8084. Depuis IntelliJ, régler le *Working directory* sur
 `$MODULE_WORKING_DIR$`.
 
+### Connexion
+
+Toutes les pages demandent une connexion (Spring Security) : sans elle, le visiteur est renvoyé vers `/login`. Le bouton
+« Se déconnecter » est sur la liste des patients.
+
+Le front et le gateway sont les deux entrées ouvertes de l'application, chacune est donc protégée : le front authentifie
+le médecin, le gateway authentifie le front.
+
+Il y a un seul utilisateur : le sujet ne demande ni inscription, ni gestion de droits.
+
 ### Pages
 
 | Verbe  | URL                     | Rôle                                                                          |
 |--------|-------------------------|-------------------------------------------------------------------------------|
+| `GET`  | `/login`                | Page de connexion                                                             |
 | `GET`  | `/`                     | Redirige vers la liste des patients                                           |
 | `GET`  | `/patients`             | Liste des patients (liens « Voir » et « Modifier » sur chaque ligne)          |
 | `GET`  | `/patients/new`         | Formulaire d'ajout d'un patient                                               |
@@ -548,6 +559,7 @@ La taille des notes n'est pas limitée par l'application (exigence du sujet). Se
 | Cas                                                                   | Page affichée                                        |
 |-----------------------------------------------------------------------|------------------------------------------------------|
 | Patient inexistant ou identifiant non numérique (`/patients/abc`)     | « Page introuvable » (**404**)                       |
+| Formulaire envoyé sans jeton de sécurité CSRF                         | « Une erreur est survenue » (**403**)                |
 | Formulaire de plus de 2 Mo                                            | « Contenu trop volumineux » (**413**)                |
 | `patient-service` ou `gateway` indisponible                           | « Service momentanément indisponible » (**503**)     |
 | Toute autre erreur (méthode non autorisée, erreur interne…)           | « Une erreur est survenue », avec le code            |

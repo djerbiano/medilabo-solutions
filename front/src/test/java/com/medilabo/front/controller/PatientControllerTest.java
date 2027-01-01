@@ -8,6 +8,7 @@ import com.medilabo.front.dto.NoteDto;
 import com.medilabo.front.dto.PatientDto;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -25,7 +26,9 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 // Démarre seulement la partie web (contrôleur, GlobalExceptionHandler et pages HTML), sans vrai serveur
+// addFilters = false : sans la connexion, qui est testée à part dans SecurityTest
 @WebMvcTest(PatientController.class)
+@AutoConfigureMockMvc(addFilters = false)
 class PatientControllerTest {
     private static final PatientDto PATIENT =
             new PatientDto(1L, "Test", "TestNone", LocalDate.of(1966, 12, 31), 'F', null, null);

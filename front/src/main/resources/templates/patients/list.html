@@ -12,6 +12,9 @@
     </style>
 </head>
 <body>
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Se déconnecter</button>
+</form>
 <h1>Liste des patients</h1>
 <p><a th:href="@{/patients/new}">Ajouter un patient</a></p>
 <p th:if="${patients.isEmpty()}">Aucun patient enregistré.</p>
