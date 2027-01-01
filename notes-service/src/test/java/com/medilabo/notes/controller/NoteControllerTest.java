@@ -103,6 +103,17 @@ class NoteControllerTest {
         verify(noteService, never()).create(any());
     }
 
+    // Une note faite seulement d'espaces est refusée par @NotBlank
+    @Test
+    void create_blankContent() throws Exception {
+        mockMvc.perform(post("/api/notes").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"patId\": 1, \"content\": \"   \"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.content").value("Le contenu de la note est obligatoire"));
+
+        verify(noteService, never()).create(any());
+    }
+
     @Test
     void create_unreadableJson() throws Exception {
         mockMvc.perform(post("/api/notes").contentType(MediaType.APPLICATION_JSON).content("{abc"))

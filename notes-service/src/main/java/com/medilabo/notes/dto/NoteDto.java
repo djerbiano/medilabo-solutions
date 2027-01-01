@@ -15,10 +15,4 @@ public record NoteDto(
         String content,
 
         LocalDateTime createdAt) {
-
-    public NoteDto {
-        if (content != null) {
-            content = content.trim();
-        }
-    }
 }

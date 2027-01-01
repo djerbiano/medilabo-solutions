@@ -3,23 +3,14 @@ package com.medilabo.notes.dto;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
 
 class NoteDtoTest {
 
-    // Les espaces au début et à la fin de la note sont retirés
+    // La note est gardée comme le médecin l'a tapée : espaces et retour à la ligne (\n) compris
     @Test
-    void contentIsTrimmed() {
-        NoteDto dto = new NoteDto(null, 1L, "  Poids stable ", null);
+    void contentIsNotChanged() {
+        NoteDto dto = new NoteDto(null, 1L, "    Tension\n12/8 ", null);
 
-        assertEquals("Poids stable", dto.content());
-    }
-
-    // Contenu absent : pas d'erreur ici, c'est @NotBlank qui répondra « Le contenu de la note est obligatoire »
-    @Test
-    void missingContent() {
-        NoteDto dto = new NoteDto(null, 1L, null, null);
-
-        assertNull(dto.content());
+        assertEquals("    Tension\n12/8 ", dto.content());
     }
 }
