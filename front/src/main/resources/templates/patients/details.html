@@ -80,6 +80,12 @@
 </section>
 
 <script>
+    // après le premier clic, on bloque le bouton : un double clic n'enregistre plus la note deux fois.
+    const noteForm = document.querySelector("form");
+    noteForm.addEventListener("submit", function () {
+        noteForm.querySelector("button").disabled = true;
+    });
+
     // quand on revient sur la fiche avec "Précédent", on redemande la fiche au serveur pour voir les derniers changements.
     // on passe par l'adresse de la fiche et pas par reload() : après une erreur d'ajout, la page vient d'un POST
     // et reload() proposerait de renvoyer la note.
