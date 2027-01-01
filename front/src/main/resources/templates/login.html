@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Connexion - MédiLabo</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="login">
+<header>
+    <span class="brand"><img th:src="@{/images/logo.png}" alt="">MédiLabo Solutions</span>
+</header>
+<h1>Connexion</h1>
+<p class="error" th:if="${param.error}" role="alert">Identifiant ou mot de passe incorrect</p>
+<p th:if="${param.logout}" role="status">Vous êtes déconnecté</p>
+
+<form th:action="@{/login}" method="post">
+    <p>
+        <label for="username">Identifiant</label>
+        <input type="text" id="username" name="username" autocomplete="username" required autofocus>
+    </p>
+    <p>
+        <label for="password">Mot de passe</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required>
+    </p>
+    <button type="submit">Se connecter</button>
+</form>
+</body>
+</html>

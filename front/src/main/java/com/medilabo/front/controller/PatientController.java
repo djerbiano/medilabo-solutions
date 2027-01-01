@@ -41,6 +41,11 @@ public class PatientController {
         return "redirect:/patients";
     }
 
+    @GetMapping("/login")
+    public String login() {
+        return "login";
+    }
+
     @GetMapping("/patients")
     public String list(Model model) {
         model.addAttribute("patients", patientClient.findAll());
