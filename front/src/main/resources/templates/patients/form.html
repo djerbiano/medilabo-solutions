@@ -58,6 +58,12 @@
     </p>
 </form>
 <script>
+    // après le premier clic, on bloque le bouton : un double clic n'envoie plus le patient deux fois.
+    const patientForm = document.getElementById("patientForm");
+    patientForm.addEventListener("submit", function () {
+        patientForm.querySelector("button").disabled = true;
+    });
+
     // Quand on revient sur cette page avec "Précédent", le navigateur affiche une vieille copie. on redemande le formulaire au serveur pour avoir les bonnes infos.
     window.addEventListener("pageshow", function (event) {
         const navigation = performance.getEntriesByType("navigation")[0];
